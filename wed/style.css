@@ -1,0 +1,266 @@
+/* ===== 全局重置 & 基础 ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:#041a33;
+  color:#e6f4ff;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+.phone-shell{max-width:480px;margin:0 auto;background:#041a33;min-height:100vh;position:relative;overflow:hidden;}
+img{max-width:100%;display:block;}
+button{font-family:inherit;border:none;background:none;color:inherit;cursor:pointer;}
+input,select,textarea{font-family:inherit;font-size:1rem;}
+a{color:#8cf0ff;text-decoration:none;}
+
+/* hero 首屏 */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:24px 20px 40px;
+}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(to top,#041a33 0%,rgba(4,26,51,0.3) 60%,rgba(4,26,51,0.1) 100%);}
+.surface-glitter{position:absolute;inset:0;background-image:radial-gradient(rgba(140,240,255,0.2) 1px,transparent 1px);background-size:24px 24px;opacity:0.4;}
+.hero-hud{position:absolute;top:20px;left:20px;right:20px;display:flex;justify-content:space-between;font-size:0.85rem;letter-spacing:1px;color:#b2e8f5;z-index:2;}
+.hero-brand{position:relative;z-index:2;margin:0 auto 16px;width:140px;}
+.hero-copy{position:relative;z-index:2;text-align:center;margin-bottom:24px;}
+.mission-code{font-size:0.8rem;letter-spacing:2px;color:#8cf0ff;margin-bottom:8px;}
+.hero-names{width:80%;margin:0 auto 16px;}
+.mission-ticket{background:rgba(0,22,44,0.75);border:1px solid rgba(140,240,255,0.25);border-radius:12px;padding:14px 16px;margin:0 auto;max-width:360px;}
+.mission-ticket span{display:block;font-size:0.75rem;color:#74b8cc;margin-top:8px;}
+.mission-ticket b{display:block;font-size:0.92rem;}
+.dive-button{
+  position:relative;z-index:2;
+  margin:0 auto 12px;
+  background:rgba(14,52,94,0.85);
+  border:1px solid #41b8d8;
+  color:#8cf0ff;
+  border-radius:999px;
+  padding:14px 28px;
+  font-size:1rem;
+  display:flex;gap:8px;align-items:center;
+}
+.start-note{position:relative;z-index:2;text-align:center;font-size:0.75rem;opacity:0.7;}
+
+/* game hud 潜水状态栏 */
+.game-hud{
+  position:sticky;top:0;z-index:10;
+  max-width:480px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 16px;background:rgba(4,26,51,0.85);border-bottom:1px solid rgba(140,240,255,0.18);
+}
+.depth small,.caught small{font-size:0.7rem;opacity:0.75;}
+.oxygen{display:flex;align-items:center;gap:6px;}
+.oxygen i{
+  width:80px;height:10px;background:#082848;border-radius:4px;overflow:hidden;
+  display:block;
+}
+#oxygen-fill{
+  display:block;height:100%;width:100%;background:#42e0a8;transition:width 0.2s linear;
+}
+
+/* section 通用 */
+.story-section{padding:48px 20px;position:relative;}
+.section-title{margin-bottom:28px;display:flex;gap:12px;align-items:flex-start;}
+.section-title>span{
+  display:flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:6px;background:#0e345c;color:#41b8d8;font-weight:bold;flex-shrink:0;
+}
+.section-title p{font-size:0.8rem;color:#74b8cc;letter-spacing:1px;margin-bottom:4px;}
+.section-title h2{font-size:1.4rem;color:#e6f4ff;}
+.section-title.light p,.section-title.light h2{color:#041a33;}
+
+/* reveal 滚动动画 */
+.reveal{opacity:0;transform:translateY(24px);transition:0.6s ease;}
+.reveal.is-reveal{opacity:1;transform:translateY(0);}
+
+/* underwater 水下环境 */
+.underwater{background:#062444;overflow:hidden;}
+.water-rays{position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(140,240,255,0.06) 0,rgba(140,240,255,0) 120px);pointer-events:none;}
+.bubble-field{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+
+/* mission‑card */
+.mission-card{
+  background:rgba(10,36,64,0.82);border:1px solid rgba(140,240,255,0.22);border-radius:14px;
+  padding:20px;margin-bottom:24px;
+}
+.card-top{display:flex;justify-content:space-between;margin-bottom:12px;font-size:0.8rem;color:#74b8cc;}
+#quest-status.ok{color:#42e0a8;}
+.mission-card h3{margin-bottom:10px;font-size:1.15rem;}
+.mission-card p{margin-bottom:14px;color:#c5e7f2;}
+.mission-card dl div{display:flex;margin:6px 0;gap:8px;}
+.mission-card dt{width:70px;color:#74b8cc;font-size:0.85rem;}
+.mission-card dd{flex:1;font-size:0.88rem;}
+.accept-button{
+  width:100%;margin-top:14px;padding:14px;border-radius:10px;background:#0e345c;border:1px solid #41b8d8;color:#8cf0ff;font-size:0.95rem;
+  position:relative;overflow:hidden;
+}
+.hold-progress{height:4px;background:#062444;border-radius:2px;margin-top:6px;overflow:hidden;}
+.hold-progress i{display:block;height:100%;width:0%;background:#41b8d8;transition:none;}
+.mission-complete{
+  margin-top:14px;padding:12px;border-radius:10px;background:rgba(66,224,168,0.12);border:1px solid rgba(66,224,168,0.3);color:#42e0a8;
+  text-align:center;opacity:0;transform:translateY(8px);transition:0.4s;
+}
+.mission-complete.show{opacity:1;transform:translateY(0);}
+
+.exploration-frame{position:relative;border-radius:12px;overflow:hidden;margin:24px 0;}
+.exploration-frame img{width:100%;display:block;}
+.camera-corners{position:absolute;inset:12px;border:2px solid rgba(140,240,255,0.22);border-radius:8px;pointer-events:none;}
+.sonar-button{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.55);color:#8cf0ff;padding:6px 10px;border-radius:6px;font-size:0.8rem;}
+.sonar-field{position:absolute;inset:0;pointer-events:none;}
+.scene-caption{text-align:center;font-size:0.85rem;color:#74b8cc;margin:12px 0 8px;}
+.fish-field{position:relative;height:220px;margin-top:8px;}
+
+/* crew 小队来电 */
+.crew-phone{
+  background:#082848;border:1px solid rgba(140,240,255,0.22);border-radius:16px;overflow:hidden;
+}
+.phone-top{padding:10px 14px;background:#041a33;font-size:0.8rem;display:flex;justify-content:space-between;color:#74b8cc;}
+.crew-slides{position:relative;min-height:280px;}
+.crew-slide{display:none;padding:16px;}
+.crew-slide.is-active{display:block;}
+.crew-slide img{width:100%;border-radius:10px;margin-bottom:12px;object-fit:cover;aspect-ratio:4/3;}
+.crew-slide p{font-size:0.92rem;color:#c5e7f2;}
+.crew-controls{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid rgba(140,240,255,0.15);}
+.crew-controls button{width:36px;height:36px;border-radius:50%;background:#0e345c;color:#8cf0ff;font-size:1.1rem;}
+
+/* schedule 婚礼菜单 */
+.schedule-section{background:#e8f4fc;color:#041a33;}
+.restaurant-screen{border-radius:12px;overflow:hidden;margin-bottom:20px;position:relative;}
+.restaurant-screen img{width:100%;display:block;}
+.restaurant-status{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,0.65);color:#42e0a8;padding:4px 10px;border-radius:6px;font-size:0.8rem;display:flex;gap:6px;align-items:center;}
+
+.menu-board{
+  background:#ffffff;border-radius:14px;padding:20px;color:#041a33;margin-bottom:20px;
+}
+.board-title{font-size:0.8rem;letter-spacing:1px;color:#446;margin-bottom:14px;}
+.menu-board article{display:flex;gap:12px;margin:14px 0;align-items:flex-start;}
+.menu-board time{font-weight:bold;width:70px;}
+.menu-board>article>div{flex:1;}
+.menu-board strong{color:#c88800;}
+.menu-total{margin-top:18px;padding-top:12px;border-top:1px solid #ddd;display:flex;justify-content:space-between;}
+
+/* ===== 倒计时卡片样式 ===== */
+.countdown-card{
+  text-align:center;
+  background:#ffffff;
+  border-radius:14px;
+  padding:20px 16px;
+  color:#041a33;
+}
+.countdown-units{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:12px;
+}
+.unit-item{
+  display:flex;
+  flex-direction:column;
+  min-width:52px;
+}
+.unit-item b{
+  font-size:2rem;
+  font-weight:bold;
+}
+.unit-item small{
+  font-size:0.8rem;
+  opacity:0.8;
+}
+
+/* arrival 地图 */
+.map-console{
+  background:rgba(10,36,64,0.82);border:1px solid rgba(140,240,255,0.22);border-radius:14px;padding:22px;position:relative;overflow:hidden;
+}
+.map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(140,240,255,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(140,240,255,0.08) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;}
+.map-pulse{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.coordinate{font-size:0.78rem;color:#74b8cc;margin-bottom:6px;}
+.map-console h3{font-size:1.1rem;margin-bottom:10px;}
+.map-console p{font-size:0.88rem;color:#b2e8f5;margin-bottom:14px;}
+
+/* rsvp 表单 */
+.rsvp-phone{
+  background:#082848;border:1px solid rgba(140,240,255,0.22);border-radius:16px;overflow:hidden;
+}
+.app-bar{padding:10px 14px;background:#041a33;font-size:0.85rem;display:flex;gap:8px;align-items:center;color:#74b8cc;}
+.app-bar small{margin-left:auto;opacity:0.6;}
+#rsvp-form{padding:18px;}
+.demo-notice{font-size:0.75rem;color:#74b8cc;margin-bottom:14px;}
+#rsvp-form label{display:block;margin-bottom:12px;font-size:0.9rem;}
+#rsvp-form input, #rsvp-form select, #rsvp-form textarea{
+  width:100%;margin-top:6px;padding:10px 12px;border-radius:8px;border:1px solid rgba(140,240,255,0.25);background:#062444;color:#e6f4ff;font-size:0.95rem;
+}
+.choice-row{display:flex;gap:16px;margin-top:8px;}
+.choice-row label{display:flex;align-items:center;gap:6px;margin:0;}
+.date-fields{margin-top:10px;}
+.form-error{color:#ff8888;font-size:0.85rem;margin:8px 0;}
+.submit-button{
+  width:100%;margin-top:10px;padding:13px;border-radius:10px;background:#0e345c;border:1px solid #41b8d8;color:#8cf0ff;font-size:0.95rem;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.rsvp-success{padding:22px;text-align:center;}
+.success-radar{width:60px;height:60px;margin:0 auto 12px;border-radius:50%;border:2px solid #42e0a8;color:#42e0a8;display:flex;align-items:center;justify-content:center;font-size:1.8rem;}
+#rsvp-edit{margin-top:14px;padding:10px 18px;border-radius:8px;background:#0e345c;color:#8cf0ff;}
+
+/* ending 结尾 */
+.ending{position:relative;min-height:70vh;display:flex;align-items:flex-end;padding:48px 20px 60px;}
+.ending img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.ending-copy{position:relative;z-index:2;text-align:center;}
+.ending-copy p{font-size:0.8rem;color:#74b8cc;letter-spacing:1px;margin-bottom:8px;}
+.ending-copy h2{font-size:1.6rem;margin-bottom:14px;line-height:1.4;}
+.ending-copy b{display:block;font-size:1.1rem;margin-bottom:6px;}
+
+footer{text-align:center;padding:30px 20px 80px;font-size:0.75rem;color:#74b8cc;}
+footer img{width:100px;margin:0 auto 8px;}
+
+/* quick‑nav 底部导航 */
+.quick-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  max-width:480px;width:100%;
+  display:flex;justify-content:space-around;
+  background:rgba(4,26,51,0.92);border-top:1px solid rgba(140,240,255,0.18);
+  padding:10px 0;z-index:9;
+}
+.quick-nav a{font-size:0.85rem;color:#8cf0ff;padding:4px 8px;}
+
+/* music dock 音乐按钮 */
+.music-dock{position:fixed;bottom:62px;right:16px;z-index:12;}
+#music-toggle{
+  width:46px;height:46px;border-radius:50%;background:rgba(14,52,94,0.88);border:1px solid #41b8d8;color:#8cf0ff;font-size:1.2rem;
+}
+#music-hint{display:none;}
+
+/* toast & fish */
+.toast-popup{
+  position:fixed;
+  left:50%;
+  top:40vh;
+  transform:translateX(-50%);
+  background:rgba(0,30,60,0.85);
+  color:#8cf0ff;
+  padding:10px 18px;
+  border-radius:99px;
+  z-index:9999;
+  animation:toastIn 0.3s ease, toastOut 0.4s ease 1.8s forwards;
+}
+@keyframes toastIn{
+  from{opacity:0;transform:translateX(-50%) translateY(12px)}
+  to{opacity:1;transform:translateX(-50%) translateY(0)}
+}
+@keyframes toastOut{
+  from{opacity:1}
+  to{opacity:0}
+}
+.pixel-fish{
+  position:absolute;
+  font-size:26px;
+  background:transparent;
+  border:none;
+  cursor:pointer;
+  user-select:none;
+}
